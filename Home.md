@@ -21,15 +21,12 @@ This wiki explains the mechanisms behind that. It sits between the [website's do
 | | Guide | What you'll learn |
 | :---: | --- | --- |
 | 📡 | **[How a message crosses the mesh](How-a-message-crosses-the-mesh)** | How phones flood a message to everyone in range, carry it for hours, and work out what each other is missing when they meet. |
+| 📶 | **[The radios Knit uses](The-radios-Knit-uses)** | Bluetooth, Wi-Fi Aware, Wi-Fi Direct, LoRa and relays side by side: reach, speed, what each carries and how Knit picks one. |
+| 🖼️ | **[How pictures and files cross the mesh](How-pictures-and-files-cross-the-mesh)** | Why your words arrive before your photo, how a phone finds someone holding the picture, and what Knit strips before sending. |
+| 🛰️ | **[LoRa and Meshtastic](LoRa-and-Meshtastic)** | What Knit sends through a paired Meshtastic board, how it shares the air, and what a listener on the band can see. |
+| 🌐 | **[What an Internet relay can see](What-an-Internet-relay-can-see)** | How relays carry conversations between people far apart, what they store, and what they can and can't learn. |
 
-Each guide notes the Knit version it was checked against, because the app changes faster than a wiki.
-
-### Coming next
-
-- **Knit's radios compared:** Bluetooth, Wi-Fi Aware, Wi-Fi Direct, LoRa and the Internet paths side by side.
-- **LoRa and Meshtastic:** how Knit shares a Meshtastic board and fits messages into its airtime.
-- **Internet relays:** what a relay stores and what it can learn.
-- **Moving pictures over a mesh:** why text arrives before its picture, and how phones fetch and carry files.
+Start with the first guide: the others build on it. Each one notes the Knit version it was checked against, because the app changes faster than a wiki.
 
 ## Other places to read
 

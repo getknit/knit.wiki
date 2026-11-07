@@ -3,6 +3,10 @@
 **Guides**
 
 - [How a message crosses the mesh](How-a-message-crosses-the-mesh)
+- [The radios Knit uses](The-radios-Knit-uses)
+- [How pictures and files cross the mesh](How-pictures-and-files-cross-the-mesh)
+- [LoRa and Meshtastic](LoRa-and-Meshtastic)
+- [What an Internet relay can see](What-an-Internet-relay-can-see)
 
 **Elsewhere**
 
