@@ -7,6 +7,7 @@
 - [How pictures and files cross the mesh](How-pictures-and-files-cross-the-mesh)
 - [LoRa and Meshtastic](LoRa-and-Meshtastic)
 - [What an Internet relay can see](What-an-Internet-relay-can-see)
+- [How Knit numbers its releases](How-Knit-numbers-its-releases)
 
 **Elsewhere**
 
