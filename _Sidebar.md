@@ -5,6 +5,7 @@
 - [How a message crosses the mesh](How-a-message-crosses-the-mesh)
 - [The radios Knit uses](The-radios-Knit-uses)
 - [How pictures and files cross the mesh](How-pictures-and-files-cross-the-mesh)
+- [How a direct file send works](How-a-direct-file-send-works)
 - [LoRa and Meshtastic](LoRa-and-Meshtastic)
 - [What an Internet relay can see](What-an-Internet-relay-can-see)
 - [How Knit numbers its releases](How-Knit-numbers-its-releases)
