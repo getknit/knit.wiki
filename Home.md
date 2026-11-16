@@ -26,6 +26,7 @@ This wiki explains the mechanisms behind that. It sits between the [website's do
 | 📲 | **[How a direct file send works](How-a-direct-file-send-works)** | How sending a file of up to 8 GiB straight to a nearby phone differs from an attachment, and how Knit protects it on the way. |
 | 🛰️ | **[LoRa and Meshtastic](LoRa-and-Meshtastic)** | What Knit sends through a paired Meshtastic board, how it shares the air, and what a listener on the band can see. |
 | 🌐 | **[What an Internet relay can see](What-an-Internet-relay-can-see)** | How relays carry conversations between people far apart, what they store, and what they can and can't learn. |
+| 🔒 | **[Encrypted links between phones](Encrypted-links-between-phones)** | How two phones encrypt the Bluetooth or Wi-Fi Aware link between them, what that hides from radios nearby, and what stays visible. In alpha. |
 | 🔢 | **[How Knit numbers its releases](How-Knit-numbers-its-releases)** | How Knit derives its Android versionCode from the version name, and why a hotfix never outranks the next release's alphas. |
 
 Start with the first guide: the others build on it. Each one notes the Knit version it was checked against, because the app changes faster than a wiki.

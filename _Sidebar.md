@@ -8,6 +8,7 @@
 - [How a direct file send works](How-a-direct-file-send-works)
 - [LoRa and Meshtastic](LoRa-and-Meshtastic)
 - [What an Internet relay can see](What-an-Internet-relay-can-see)
+- [Encrypted links between phones](Encrypted-links-between-phones)
 - [How Knit numbers its releases](How-Knit-numbers-its-releases)
 
 **Elsewhere**
