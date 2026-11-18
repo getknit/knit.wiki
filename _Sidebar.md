@@ -9,6 +9,7 @@
 - [LoRa and Meshtastic](LoRa-and-Meshtastic)
 - [What an Internet relay can see](What-an-Internet-relay-can-see)
 - [Encrypted links between phones](Encrypted-links-between-phones)
+- [Rotating tags in the Bluetooth advert](Rotating-tags-in-the-Bluetooth-advert)
 - [How Knit numbers its releases](How-Knit-numbers-its-releases)
 
 **Elsewhere**
