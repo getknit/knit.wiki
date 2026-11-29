@@ -1,12 +1,12 @@
-A Knit phone advertises over Bluetooth LE about once a second so the phones around it can find it. Knit is moving that advert from your phone's Knit ID to a tag that changes every 15 minutes. Your contacts can still pick your phone out of a crowd before the two of you link. Anyone else, including a scanner app that never heard of Knit, sees 16 bytes that don't match anything and don't connect one quarter-hour to the next.
+A Knit phone advertises over Bluetooth LE about once a second so the phones around it can find it. Since Knit 2.13.0, that advert carries a tag that changes every 15 minutes instead of your phone's Knit ID. Your contacts can still pick your phone out of a crowd before the two of you link. Anyone else, including a scanner app that never heard of Knit, sees 16 bytes that don't match anything and don't connect one quarter-hour to the next.
 
-Knit 2.12.0 lays the groundwork: phones read tags and quietly hand their contacts the keys to recognize them, while release builds still advertise the Knit ID. A later release turns the tags on, and by then contacts will already hold each other's keys. There's nothing to set up either way.
+Knit 2.12.0 laid the groundwork: phones read tags and quietly handed their contacts the keys to recognize them, while still advertising the Knit ID. Knit 2.13.0 turned the tags on, and contacts whose phones have linked since 2.12.0 already hold each other's keys. There's nothing to set up.
 
-*Checked against Knit 2.12.0-beta.0.*
+*Checked against Knit 2.13.0.*
 
 ## Why the advert needed to change
 
-Phones find each other by advertising, and an advert is a broadcast: any Bluetooth scanner in range can read it, whether or not it runs Knit. Knit's advert is 24 bytes, and 16 of them have been the phone's Knit ID.
+Phones find each other by advertising, and an advert is a broadcast: any Bluetooth scanner in range can read it, whether or not it runs Knit. Knit's advert is 24 bytes, and 16 of them used to be the phone's Knit ID.
 
 Your Knit ID is a random number your phone generated from its own encryption keys when you set up Knit. It isn't your phone number, your name or anything built into the hardware. It does stay the same from day to day, through Bluetooth restarts and phone restarts, because that's how your contacts' phones know you.
 
@@ -85,7 +85,7 @@ A phone never airs the same tag twice. If its clock is set back, or a fifth Blue
 
 ## Who dials whom
 
-Two phones shouldn't dial each other at the same moment, so Knit settles who opens a link from the adverts alone. Until now, the phone with the larger Knit ID dialed. Tags change the rule:
+Two phones shouldn't dial each other at the same moment, so Knit settles who opens a link from the adverts alone. Before tags, the phone with the larger Knit ID dialed. Tags change the rule:
 
 | Your phone advertises | Theirs advertises | Who dials |
 | --- | --- | --- |
