@@ -11,6 +11,7 @@
 - [Encrypted links between phones](Encrypted-links-between-phones)
 - [Rotating tags in the Bluetooth advert](Rotating-tags-in-the-Bluetooth-advert)
 - [How Knit numbers its releases](How-Knit-numbers-its-releases)
+- [Debugging Knit with logs](Debugging-Knit-with-logs)
 
 **Elsewhere**
 

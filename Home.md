@@ -29,6 +29,7 @@ This wiki explains the mechanisms behind that. It sits between the [website's do
 | 🔒 | **[Encrypted links between phones](Encrypted-links-between-phones)** | How two phones encrypt the Bluetooth or Wi-Fi Aware link between them, what that hides from radios nearby, and what stays visible. In alpha. |
 | 🏷️ | **[Rotating tags in the Bluetooth advert](Rotating-tags-in-the-Bluetooth-advert)** | How your phone's Bluetooth advert swaps your Knit ID for a tag that changes every 15 minutes, how your contacts still recognize you, and what stays visible. |
 | 🔢 | **[How Knit numbers its releases](How-Knit-numbers-its-releases)** | How Knit derives its Android versionCode from the version name, and why a hotfix never outranks the next release's alphas. |
+| 🐞 | **[Debugging Knit with logs](Debugging-Knit-with-logs)** | How to capture a crash report, a field log, adb logs and a Bluetooth snoop log, what each one reveals about you, and how to read them. |
 
 Start with the first guide: the others build on it. Each one notes the Knit version it was checked against, because the app changes faster than a wiki.
 
