@@ -1,4 +1,4 @@
-A Knit phone talks to the phones around it over Bluetooth LE and Wi-Fi Aware at the same time, with no router, SIM or Google Play services involved. For a large file or a call between neighbours it can also raise a Wi-Fi Direct connection for a few minutes. Three more paths are optional: a LoRa board running Meshtastic or MeshCore adds hops measured in kilometres, an Internet relay carries direct and group messages between phones that are nowhere near each other, and a direct Internet link can join two contacts' phones straight to each other when a relay is slow.
+A Knit phone talks to the phones around it over Bluetooth LE and Wi-Fi Aware at the same time, with no router, SIM or Google Play services involved. For a large file or a call between neighbours it can also raise a Wi-Fi Direct connection for a few minutes. Three more paths are optional: a LoRa board running Meshtastic or MeshCore adds hops measured in kilometres, an Internet relay carries direct and group messages between phones that are nowhere near each other, and a direct link can join two contacts' phones straight to each other, over the Internet or a Wi-Fi they share.
 
 This page puts those paths side by side: how far each reaches, how fast it is, what it carries, what it costs in battery, and how Knit decides which one to use. For the same story from a user's side, see [How Knit uses Bluetooth and Wi-Fi Aware](https://getknit.app/docs/bluetooth-and-wifi-aware) on the Knit website.
 
@@ -16,15 +16,15 @@ This page puts those paths side by side: how far each reaches, how fast it is, w
 | Wi-Fi Direct | Wi-Fi range | About 70 MB/s measured on 5 GHz | One large file, or one live call | When you send a file directly or call a neighbour |
 | LoRa board (optional) | Kilometres | About 1 kbit/s is typical | Your own short Nearby posts and short direct messages | Once you pair and set up a board |
 | Internet relay (optional) | Anywhere online | Your connection's speed | Sealed direct and group messages and their pictures | Once you turn a relay on |
-| Direct Internet link (optional) | Anywhere online | Your connection's speed | What's between you and one contact, never the Nearby room | When a relay is slow or won't carry a photo, if you both turn it on |
+| Direct link (optional) | Anywhere online, or across a shared Wi-Fi | Your connection's speed | What's between you and one contact, never the Nearby room | When a relay is slow or won't carry a photo, or for a big file between phones on the same Wi-Fi, if you both turn it on |
 
 The 215 m and 70 MB/s figures come from Knit's trials. The other ranges, and the Wi-Fi Aware and LoRa speeds, are typical for those radios, and walls and pockets shorten every range.
 
-The slim APK that stable GitHub releases ship beside the full one leaves out relays, direct Internet links and calls. It keeps every radio, direct file sends and LoRa.
+The slim APK that stable GitHub releases ship beside the full one leaves out relays, direct links and calls. It keeps every radio, direct file sends and LoRa.
 
 ## One list of neighbours
 
-Everything above the radios in Knit talks to one interface that stands for "the mesh". Behind it, `CompositeMeshTransport` runs each radio as a child, in order of preference: Bluetooth first, then Wi-Fi Aware, then one LoRa child for each kind of board, Meshtastic and MeshCore, each idle until a board of its kind is set up. A phone without Wi-Fi Aware just has one child fewer, and nothing above notices. A direct Internet link comes last. It isn't a radio, so a contact reached only over one never shows as nearby, and it doesn't count toward the mesh's health.
+Everything above the radios in Knit talks to one interface that stands for "the mesh". Behind it, `CompositeMeshTransport` runs each radio as a child, in order of preference: Bluetooth first, then Wi-Fi Aware, then one LoRa child for each kind of board, Meshtastic and MeshCore, each idle until a board of its kind is set up. A phone without Wi-Fi Aware just has one child fewer, and nothing above notices. A direct link comes last. It isn't a radio, so a contact reached only over one never shows as nearby, and it doesn't count toward the mesh's health.
 
 The children are merged by Knit identity, so a phone heard over both Bluetooth and Wi-Fi Aware is one neighbour. A message for one phone goes over the most preferred radio holding a live link to it. A flooded message reaches each neighbour once, over its preferred radio. If a copy still arrives twice, the duplicate check in [How a message crosses the mesh](How-a-message-crosses-the-mesh) drops the second one.
 
@@ -80,7 +80,7 @@ A live call to a mesh neighbour can also ride a Wi-Fi Direct group the two phone
 
 Android won't run Knit's Wi-Fi Direct group beside its Wi-Fi Aware session, so Wi-Fi Aware pauses while the group is up and Bluetooth keeps both phones on the mesh. A transfer and a call can't share the group either: whichever starts first holds the radio until it ends. Both pick a channel the two phones can share, so one phone's Wi-Fi network sitting on a 5 GHz channel the other can't use doesn't stop them connecting.
 
-A mesh call, the walkie-talkie kind, uses the mesh radios instead. You hold the talk button to speak or, since Knit 2.13.0, turn on Hands-free so your phone sends whenever you speak. Your voice goes out at about 1.5 KB/s, small enough for a Coded link, and each chunk to a neighbour takes the quickest link: Wi-Fi Aware when one is open, Bluetooth otherwise. A phone further away gets it through up to three other phones or, when the radios have no path, over a direct Internet link or a relay you both use.
+A mesh call, the walkie-talkie kind, uses the mesh radios instead. You hold the talk button to speak or, since Knit 2.13.0, turn on Hands-free so your phone sends whenever you speak. Your voice goes out at about 1.5 KB/s, small enough for a Coded link, and each chunk to a neighbour takes the quickest link: Wi-Fi Aware when one is open, Bluetooth otherwise. A phone further away gets it through up to three other phones or, when the radios have no path, over a direct link or a relay you both use.
 
 ## LoRa, relays and direct links
 
@@ -88,7 +88,7 @@ A LoRa board is optional. It can run Meshtastic or, since Knit 2.13.0, MeshCore.
 
 An Internet relay is optional too, and off until you turn it on. It holds sealed copies of direct and group messages and their pictures for the people in those conversations, and can't read them. Nearby room posts never go to a relay. Relays sit beside the radios rather than among them: a message pulled from one rejoins the local mesh like any other, so one phone online can bridge a whole group. [What an Internet relay can see](What-an-Internet-relay-can-see) covers what a relay learns.
 
-A direct Internet link is optional as well, and off until you and a contact both turn on Connect directly to contacts on the Internet relays screen. When a relay is slow or won't carry a photo, Knit can open a link straight between your two phones over the Internet, set up through a relay you both use, and close it after three idle minutes. It carries only what's between the two of you, such as your direct messages and their pictures, and never the Nearby room. No relay sits in the middle, so the contact's phone learns your IP address. If the two phones find no path within ten seconds, messages keep going through the relay.
+A direct link is optional as well, and off until you and a contact both turn on Connect directly to contacts in Settings › Connections. Knit opens one straight between your two phones when a relay is slow or won't carry a photo, and since Knit 2.14.0 also when two phones in Bluetooth range share a Wi-Fi network, so big photos and files go over that Wi-Fi instead of Bluetooth, even with relays off and no Internet. The two phones set the link up through a relay you both use or over their own Bluetooth or Wi-Fi Aware link, and close it after three idle minutes. It carries only what's between the two of you, such as your direct messages and their pictures, and never the Nearby room. No relay sits in the middle, so the contact's phone learns your IP address. If the two phones find no path within ten seconds, messages keep going the way they went before. [How direct links work](How-direct-links-work) has the details.
 
 ## How Knit saves battery
 
@@ -104,7 +104,7 @@ Wi-Fi Direct draws power only while a transfer or call runs, and a LoRa board ru
 - [The Bluetooth plane](https://github.com/getknit/knit/blob/main/docs/BLUETOOTH_PLANE.md) walks through advertising pages, long range and file pacing, with diagrams.
 - [Mesh transport reference](https://github.com/getknit/knit/blob/main/.agents/context/mesh-transport.md) has the detail behind both radios and how files pick a radio.
 - [Rotating tags in the Bluetooth advert](Rotating-tags-in-the-Bluetooth-advert) and [Encrypted links between phones](Encrypted-links-between-phones) cover what the advert shows and how links are protected.
-- [Direct links design](https://github.com/getknit/knit/blob/main/docs/DIRECT_LINKS.md) has the rules behind direct Internet links.
+- [Direct links design](https://github.com/getknit/knit/blob/main/docs/DIRECT_LINKS.md) has the rules behind direct links.
 - [Voice calls design](https://github.com/getknit/knit/blob/main/docs/VOICE_CALLS.md) covers the Wi-Fi Direct call leg and how mesh calls travel.
 - [How a message crosses the mesh](How-a-message-crosses-the-mesh) explains flooding and catch-up, which work the same on every radio.
 - [How pictures and files cross the mesh](How-pictures-and-files-cross-the-mesh) follows an attachment from sender to recipient.

@@ -21,10 +21,11 @@ This wiki explains the mechanisms behind that. It sits between the [website's do
 | | Guide | What you'll learn |
 | :---: | --- | --- |
 | 📡 | **[How a message crosses the mesh](How-a-message-crosses-the-mesh)** | How phones flood a message to everyone in range, carry it for hours, and work out what each other is missing when they meet. |
-| 📶 | **[The radios Knit uses](The-radios-Knit-uses)** | Bluetooth, Wi-Fi Aware, Wi-Fi Direct, LoRa, relays and direct Internet links side by side: reach, speed, what each carries and how Knit picks one. |
+| 📶 | **[The radios Knit uses](The-radios-Knit-uses)** | Bluetooth, Wi-Fi Aware, Wi-Fi Direct, LoRa, relays and direct links side by side: reach, speed, what each carries and how Knit picks one. |
 | 🖼️ | **[How pictures and files cross the mesh](How-pictures-and-files-cross-the-mesh)** | Why your words arrive before your photo, how a phone finds someone holding the picture, and what Knit strips before sending. |
 | 📲 | **[How a direct file send works](How-a-direct-file-send-works)** | How sending a file of up to 8 GiB straight to a nearby phone differs from an attachment, and how Knit protects it on the way. |
 | 🛰️ | **[LoRa and Meshtastic](LoRa-and-Meshtastic)** | What Knit sends through a paired Meshtastic or MeshCore board, how it shares the air, and what a listener on the band can see. |
+| 🔗 | **[How direct links work](How-direct-links-work)** | When Knit links your phone straight to a contact's over the Internet or a shared Wi-Fi, how the two phones find each other, what crosses the link and what it reveals. |
 | 🌐 | **[What an Internet relay can see](What-an-Internet-relay-can-see)** | How relays carry conversations between people far apart, what they store, and what they can and can't learn. |
 | 🔒 | **[Encrypted links between phones](Encrypted-links-between-phones)** | How two phones encrypt the Bluetooth or Wi-Fi Aware link between them, what that hides from radios nearby, and what stays visible. In alpha. |
 | 🏷️ | **[Rotating tags in the Bluetooth advert](Rotating-tags-in-the-Bluetooth-advert)** | How your phone's Bluetooth advert swaps your Knit ID for a tag that changes every 15 minutes, how your contacts still recognize you, and what stays visible. |

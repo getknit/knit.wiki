@@ -7,6 +7,7 @@
 - [How pictures and files cross the mesh](How-pictures-and-files-cross-the-mesh)
 - [How a direct file send works](How-a-direct-file-send-works)
 - [LoRa and Meshtastic](LoRa-and-Meshtastic)
+- [How direct links work](How-direct-links-work)
 - [What an Internet relay can see](What-an-Internet-relay-can-see)
 - [Encrypted links between phones](Encrypted-links-between-phones)
 - [Rotating tags in the Bluetooth advert](Rotating-tags-in-the-Bluetooth-advert)
